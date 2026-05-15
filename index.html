@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musica & Strudel — Guida 80/20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #12182b;
+      --bg3: #1a2238;
+      --border: rgba(255, 255, 255, 0.06);
+      --border2: rgba(255, 255, 255, 0.12);
+      --primary: #7c8cff;
+      --primary-dim: #5362c7;
+      --primary-bg: rgba(124, 140, 255, 0.10);
+      --primary-bg2: rgba(124, 140, 255, 0.18);
+      --accent: #4fd1c5;
+      --accent-bg: rgba(79, 209, 197, 0.10);
+      --danger: #ff7b72;
+      --danger-bg: rgba(255, 123, 114, 0.10);
+      --text: #f2f4f8;
+      --text2: #b3bccd;
+      --text3: #8891a8;
+      --sidebar-w: 260px;
+      --header-h: 56px;
+      --radius: 8px;
+      --radius-lg: 14px;
+      --font-display: 'Inter', sans-serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(13, 13, 15, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 1.25rem;
+      gap: 1rem;
+    }
+
+    .topbar-logo {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.03em;
+      flex: 1;
+    }
+
+    .topbar-logo span {
+      color: var(--text2);
+      font-weight: 400;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      color: var(--text2);
+      cursor: pointer;
+      padding: 6px 10px;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .pill-80 {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--amber-bg2);
+      color: var(--amber);
+      border: 1px solid rgba(232, 161, 26, 0.3);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      width: var(--sidebar-w);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      overflow-x: hidden;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1.5rem 0 2rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border2) transparent;
+      z-index: 90;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-section-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text3);
+      padding: 0 1.25rem;
+      margin: 1.25rem 0 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 1.25rem;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text2);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+      line-height: 1.4;
+    }
+
+    .sidebar a:hover {
+      color: var(--text);
+      background: var(--bg3);
+    }
+
+    .sidebar a.active {
+      color: var(--amber);
+      border-left-color: var(--amber);
+      background: var(--amber-bg);
+      font-weight: 600;
+    }
+
+    .sidebar a .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text3);
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .sidebar a:hover .dot,
+    .sidebar a.active .dot {
+      background: var(--amber);
+    }
+
+    /* ── OVERLAY ── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 760px;
+      padding: 3rem 2.5rem 6rem;
+      min-width: 0;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      scroll-margin-top: calc(var(--header-h) + 1rem);
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.5rem;
+    }
+
+    .module-tag {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .tag-theory {
+      background: var(--teal-bg);
+      color: var(--teal);
+      border: 1px solid rgba(61, 214, 181, 0.2);
+    }
+
+    .tag-strudel {
+      background: var(--amber-bg2);
+      color: var(--amber);
+      border: 1px solid rgba(232, 161, 26, 0.25);
+    }
+
+    .tag-pratica {
+      background: var(--coral-bg);
+      color: var(--coral);
+      border: 1px solid rgba(240, 112, 96, 0.2);
+    }
+
+    h1.page-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: var(--text2);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 700;
+      color: var(--text);
+      margin: 2.5rem 0 0.25rem;
+    }
+
+    h3.sub-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 1.75rem 0 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    p.muted {
+      color: var(--text2);
+      font-size: 14px;
+    }
+
+    /* ── CALLOUT ── */
+    .callout {
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-size: 14px;
+    }
+
+    .callout-amber {
+      background: var(--amber-bg);
+      border: 1px solid rgba(232, 161, 26, 0.2);
+      color: var(--text2);
+    }
+
+    .callout-amber strong {
+      color: var(--amber);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .callout-teal {
+      background: var(--teal-bg);
+      border: 1px solid rgba(61, 214, 181, 0.15);
+      color: var(--text2);
+    }
+
+    .callout-teal strong {
+      color: var(--teal);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .callout-coral {
+      background: var(--coral-bg);
+      border: 1px solid rgba(240, 112, 96, 0.15);
+      color: var(--text2);
+    }
+
+    .callout-coral strong {
+      color: var(--coral);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── CODE ── */
+    .code-block {
+      position: relative;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-lg);
+      margin: 1rem 0 1.5rem;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+    }
+
+    .code-lang {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text3);
+      text-transform: uppercase;
+    }
+
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      color: var(--text3);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      color: var(--amber);
+      border-color: rgba(232, 161, 26, 0.4);
+    }
+
+    .copy-btn.copied {
+      color: var(--teal);
+      border-color: rgba(61, 214, 181, 0.4);
+    }
+
+    pre {
+      padding: 1.25rem 1.25rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.7;
+      color: #d0cec7;
+      scrollbar-width: thin;
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--amber);
+    }
+
+    /* syntax highlight */
+    .kw {
+      color: #c792ea;
+    }
+
+    .fn {
+      color: #82aaff;
+    }
+
+    .str {
+      color: #c3e88d;
+    }
+
+    .num {
+      color: #f78c6c;
+    }
+
+    .cmt {
+      color: var(--text3);
+      font-style: italic;
+    }
+
+    .note-c {
+      color: var(--teal);
+    }
+
+    /* ── NOTE GRID ── */
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 8px;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .note-cell {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 10px 6px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .note-cell.natural {
+      color: var(--text);
+    }
+
+    .note-cell.sharp {
+      color: var(--amber);
+      font-size: 12px;
+    }
+
+    .note-cell.root {
+      background: var(--amber-bg2);
+      border-color: rgba(232, 161, 26, 0.3);
+      color: var(--amber);
+    }
+
+    /* ── INTERVAL TABLE ── */
+    .interval-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 13px;
+    }
+
+    .interval-table th {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text3);
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border2);
+      text-transform: uppercase;
+    }
+
+    .interval-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text2);
+      vertical-align: middle;
+    }
+
+    .interval-table tr:hover td {
+      background: var(--bg3);
+    }
+
+    .interval-table .hl {
+      color: var(--amber);
+      font-family: var(--font-mono);
+    }
+
+    .interval-table .tl {
+      color: var(--teal);
+      font-family: var(--font-mono);
+    }
+
+    /* ── CHORD GRID ── */
+    .chord-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .chord-card {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+    }
+
+    .chord-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .chord-notes {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--teal);
+    }
+
+    .chord-desc {
+      font-size: 12px;
+      color: var(--text3);
+      margin-top: 4px;
+    }
+
+    /* ── PROGRESS TRACK ── */
+    .track {
+      display: flex;
+      gap: 6px;
+      margin: 1rem 0 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .track-step {
+      flex: 1;
+      min-width: 100px;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .track-step-n {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 0.06em;
+    }
+
+    .track-step-label {
+      color: var(--text);
+    }
+
+    .track-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--text3);
+      font-size: 18px;
+      align-self: center;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0;
+    }
+
+    /* ── STRUDEL LINK ── */
+    .repl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber-bg2);
+      border: 1px solid rgba(232, 161, 26, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 10px 18px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber);
+      text-decoration: none;
+      transition: all 0.15s;
+      margin: 0.5rem 0;
+    }
+
+    .repl-link:hover {
+      background: rgba(232, 161, 26, 0.22);
+    }
+
+    .repl-link::after {
+      content: '→';
+    }
+
+    /* ── KEY CONCEPT ── */
+    .concept-list {
+      list-style: none;
+      margin: 0.75rem 0 1.5rem;
+    }
+
+    .concept-list li {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text2);
+      align-items: flex-start;
+    }
+
+    .concept-list li::before {
+      content: '›';
+      color: var(--amber);
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: -1px;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .concept-list li:last-child {
+      border-bottom: none;
+    }
+
+    .concept-list li strong {
+      color: var(--text);
+    }
+
+    /* ── PATTERN VISUAL ── */
+    .pattern-vis {
+      display: flex;
+      gap: 4px;
+      margin: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+
+    .pat-beat {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid var(--border2);
+      background: var(--bg3);
+      color: var(--text2);
+    }
+
+    .pat-beat.on {
+      background: var(--amber-bg2);
+      border-color: rgba(232, 161, 26, 0.4);
+      color: var(--amber);
+    }
+
+    .pat-beat.rest {
+      background: var(--bg2);
+      color: var(--text3);
+    }
+
+    /* ── PIANO KEYBOARD ── */
+    .piano {
+      display: flex;
+      gap: 0;
+      margin: 1rem 0 1.5rem;
+      align-items: flex-start;
+      height: 70px;
+      overflow: hidden;
+    }
+
+    .wkey {
+      width: 32px;
+      height: 70px;
+      background: #f0ede6;
+      border: 1px solid #ccc;
+      border-radius: 0 0 5px 5px;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5px;
+    }
+
+    .wkey.hl {
+      background: #ffd97a;
+    }
+
+    .wkey span {
+      font-size: 9px;
+      color: #555;
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .bkey {
+      width: 20px;
+      height: 42px;
+      background: #1a1a22;
+      border-radius: 0 0 3px 3px;
+      margin-left: -10px;
+      margin-right: -10px;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .bkey.hl {
+      background: var(--amber-dim);
+    }
+
+    /* ── QUICK REFERENCE ── */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 8px;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .ref-card {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+    }
+
+    .ref-card code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ref-card p {
+      font-size: 12px;
+      color: var(--text3);
+      margin: 0;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: none;
+        z-index: 200;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 8px 0 40px rgba(0, 0, 0, 0.6);
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 2rem 1.25rem 5rem;
+        max-width: 100%;
+      }
+
+      .track {
+        flex-direction: column;
+      }
+
+      .track-arrow {
+        transform: rotate(90deg);
+        align-self: flex-start;
+        padding-left: 1rem;
+      }
+
+      .piano {
+        overflow-x: auto;
+        width: 100%;
+      }
+
+      .chord-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ref-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text3);
+      text-align: center;
+      font-family: var(--font-display);
+    }
+
+    footer a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    /* ── SCROLL BAR ── */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Apri menu">☰</button>
+    <div class="topbar-logo">Musica & Strudel <span>/ guida</span></div>
+    <span class="pill-80">METODO 80/20</span>
+  </header>
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar" aria-label="Navigazione">
+      <div class="sidebar-section-label">Introduzione</div>
+      <a href="#intro"><span class="dot"></span>Cos'è questo percorso</a>
+      <a href="#principio"><span class="dot"></span>Il principio 80/20</a>
+      <div class="sidebar-section-label">Modulo 1 — Teoria</div>
+      <a href="#note"><span class="dot"></span>Le 12 note</a>
+      <a href="#scale"><span class="dot"></span>Scale maggiori e minori</a>
+      <a href="#intervalli"><span class="dot"></span>Intervalli chiave</a>
+      <a href="#accordi"><span class="dot"></span>Triadi e accordi</a>
+      <a href="#progressioni"><span class="dot"></span>Progressioni armoniche</a>
+      <a href="#ritmo"><span class="dot"></span>Ritmo e metro</a>
+      <div class="sidebar-section-label">Modulo 2 — Strudel</div>
+      <a href="#repl-intro"><span class="dot"></span>Ambiente REPL</a>
+      <a href="#prime-note"><span class="dot"></span>Prime note</a>
+      <a href="#pattern-sintassi"><span class="dot"></span>Sintassi dei pattern</a>
+      <a href="#samples"><span class="dot"></span>Campioni e batteria</a>
+      <a href="#stack"><span class="dot"></span>Layer con stack()</a>
+      <a href="#effetti"><span class="dot"></span>Effetti essenziali</a>
+      <a href="#armonia-strudel"><span class="dot"></span>Accordi in Strudel</a>
+      <div class="sidebar-section-label">Modulo 3 — Pratica</div>
+      <a href="#progetto1"><span class="dot"></span>Progetto 1: Beat base</a>
+      <a href="#progetto2"><span class="dot"></span>Progetto 2: Melodia</a>
+      <a href="#progetto3"><span class="dot"></span>Progetto 3: Composizione</a>
+      <div class="sidebar-section-label">Riferimento</div>
+      <a href="#quick-ref"><span class="dot"></span>Quick reference</a>
+      <a href="#risorse"><span class="dot"></span>Risorse</a>
+    </nav>
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- INTRO -->
+      <section id="intro">
+        <h1 class="page-title">Musica &amp; Strudel REPL</h1>
+        <p class="page-subtitle">Il 20% della teoria musicale e di Strudel che ti sblocca l'80% della produzione
+          musicale con codice.</p>
+        <div class="callout callout-amber">
+          <strong>⚡ OBIETTIVO</strong><br> Non imparerai tutto. Imparerai il nucleo denso che rende possibile creare
+          musica reale, subito. Ogni sezione è distillata al minimo necessario.
+        </div>
+        <p>Strudel è un ambiente di <em>live coding</em> musicale nel browser: scrivi codice, la musica suona in tempo
+          reale. Niente installazioni, niente setup.</p>
+        <a class="repl-link" href="https://strudel.cc/" target="_blank">Apri Strudel REPL </a>
+      </section>
+      <hr class="divider">
+      <!-- PRINCIPIO -->
+      <section id="principio">
+        <div class="module-header">
+          <span class="module-tag tag-pratica">METODO</span>
+        </div>
+        <h2 class="section-title">Il principio 80/20 applicato</h2>
+        <div class="track">
+          <div class="track-step">
+            <div class="track-step-n">PASSO 01</div>
+            <div class="track-step-label">12 note + scale</div>
+          </div>
+          <div class="track-arrow">→</div>
+          <div class="track-step">
+            <div class="track-step-n">PASSO 02</div>
+            <div class="track-step-label">Accordi e ritmo</div>
+          </div>
+          <div class="track-arrow">→</div>
+          <div class="track-step">
+            <div class="track-step-n">PASSO 03</div>
+            <div class="track-step-label">Strudel pattern</div>
+          </div>
+          <div class="track-arrow">→</div>
+          <div class="track-step">
+            <div class="track-step-n">PASSO 04</div>
+            <div class="track-step-label">Composizione</div>
+          </div>
+        </div>
+        <p class="muted">Ogni passo sblocca il successivo. Non andare avanti senza aver capito il passo corrente — la
+          comprensione parziale si accumula come debito cognitivo.</p>
+      </section>
+      <hr class="divider">
+      <!-- ───── MODULO 1: TEORIA ───── -->
+      <section id="note">
+        <div class="module-header">
+          <span class="module-tag tag-theory">TEORIA</span>
+        </div>
+        <h2 class="section-title">Le 12 note</h2>
+        <p>Tutto in musica occidentale è fatto di <strong>12 note</strong> che si ripetono in ottave. Memorizza questo:
+          è la mappa fondamentale.</p>
+        <div class="note-grid">
+          <div class="note-cell root">Do<br><span style="font-size:10px;color:var(--amber-dim)">C</span></div>
+          <div class="note-cell sharp">Do♯<br><span style="font-size:10px">C#</span></div>
+          <div class="note-cell natural">Re<br><span style="font-size:10px;color:var(--text3)">D</span></div>
+          <div class="note-cell sharp">Re♯<br><span style="font-size:10px">D#</span></div>
+          <div class="note-cell natural">Mi<br><span style="font-size:10px;color:var(--text3)">E</span></div>
+          <div class="note-cell natural">Fa<br><span style="font-size:10px;color:var(--text3)">F</span></div>
+          <div class="note-cell sharp">Fa♯<br><span style="font-size:10px">F#</span></div>
+          <div class="note-cell natural">Sol<br><span style="font-size:10px;color:var(--text3)">G</span></div>
+          <div class="note-cell sharp">Sol♯<br><span style="font-size:10px">G#</span></div>
+          <div class="note-cell natural">La<br><span style="font-size:10px;color:var(--text3)">A</span></div>
+          <div class="note-cell sharp">La♯<br><span style="font-size:10px">A#</span></div>
+          <div class="note-cell natural">Si<br><span style="font-size:10px;color:var(--text3)">B</span></div>
+        </div>
+        <div class="callout callout-teal">
+          <strong>💡 REGOLA RAPIDA</strong><br> Non ci sono diesis (♯) tra Mi-Fa e Si-Do. Tutto il resto ha un tasto
+          nero in mezzo. Questa irregolarità è la chiave per capire le scale.
+        </div>
+        <p>Strudel usa i nomi inglesi: <code class="inline">C D E F G A B</code>. Do = C, Re = D, Mi = E, Fa = F, Sol =
+          G, La = A, Si = B.</p>
+      </section>
+      <hr class="divider">
+      <section id="scale">
+        <div class="module-header">
+          <span class="module-tag tag-theory">TEORIA</span>
+        </div>
+        <h2 class="section-title">Scale maggiori e minori</h2>
+        <p>Una scala è una sequenza di note con una formula di distanze fissa. Le due che devi conoscere sono
+          <strong>maggiore</strong> (suona allegra) e <strong>minore naturale</strong> (suona malinconica).</p>
+        <h3 class="sub-title">Scala maggiore — formula</h3>
+        <p class="muted">Tono Tono Semitono Tono Tono Tono Semitono → <strong>T T S T T T S</strong></p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Esempio: Do Maggiore</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="cmt">// Do Re Mi Fa Sol La Si Do</span>
+<span class="cmt">// C  D  E  F  G   A  B  C</span>
+<span class="cmt">// T  T  S  T  T   T  S</span></pre>
+        </div>
+        <h3 class="sub-title">Scala minore naturale — formula</h3>
+        <p class="muted">T S T T S T T</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Esempio: La minore</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="cmt">// La Si Do Re Mi Fa Sol La</span>
+<span class="cmt">// A  B  C  D  E  F  G   A</span>
+<span class="cmt">// T  S  T  T  S  T  T</span></pre>
+        </div>
+        <div class="callout callout-amber">
+          <strong>⚡ SCORCIATOIA</strong><br> La minore ha le stesse note di Do maggiore — cambiano solo il punto di
+          partenza e quindi il "colore". Questa relazione si chiama <em>relativa</em>.
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="intervalli">
+        <div class="module-header">
+          <span class="module-tag tag-theory">TEORIA</span>
+        </div>
+        <h2 class="section-title">Intervalli chiave</h2>
+        <p>Un intervallo è la distanza in semitoni tra due note. Non devi memorizzarli tutti — solo questi 5 cambiano
+          tutto:</p>
+        <table class="interval-table">
+          <thead>
+            <tr>
+              <th>Intervallo</th>
+              <th>Semitoni</th>
+              <th>Suono</th>
+              <th>Esempio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Terza minore</td>
+              <td class="tl">3</td>
+              <td>malinconia</td>
+              <td class="hl">C → Eb</td>
+            </tr>
+            <tr>
+              <td>Terza maggiore</td>
+              <td class="tl">4</td>
+              <td>luminosità</td>
+              <td class="hl">C → E</td>
+            </tr>
+            <tr>
+              <td>Quinta giusta</td>
+              <td class="tl">7</td>
+              <td>stabilità</td>
+              <td class="hl">C → G</td>
+            </tr>
+            <tr>
+              <td>Settima minore</td>
+              <td class="tl">10</td>
+              <td>tensione jazz</td>
+              <td class="hl">C → Bb</td>
+            </tr>
+            <tr>
+              <td>Ottava</td>
+              <td class="tl">12</td>
+              <td>identica + acuta</td>
+              <td class="hl">C → C</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <hr class="divider">
+      <section id="accordi">
+        <div class="module-header">
+          <span class="module-tag tag-theory">TEORIA</span>
+        </div>
+        <h2 class="section-title">Triadi e accordi</h2>
+        <p>Un accordo è 3+ note suonate insieme. Le triadi sono la base: <strong>radice + terza + quinta</strong>.</p>
+        <div class="chord-grid">
+          <div class="chord-card">
+            <div class="chord-name">C maj</div>
+            <div class="chord-notes">C – E – G</div>
+            <div class="chord-desc">Terza magg + quinta giusta</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">A min</div>
+            <div class="chord-notes">A – C – E</div>
+            <div class="chord-desc">Terza min + quinta giusta</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">G maj</div>
+            <div class="chord-notes">G – B – D</div>
+            <div class="chord-desc">Triade maggiore su Sol</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">F maj</div>
+            <div class="chord-notes">F – A – C</div>
+            <div class="chord-desc">Triade maggiore su Fa</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">Dm</div>
+            <div class="chord-notes">D – F – A</div>
+            <div class="chord-desc">Triade minore su Re</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">Em</div>
+            <div class="chord-notes">E – G – B</div>
+            <div class="chord-desc">Triade minore su Mi</div>
+          </div>
+        </div>
+        <div class="callout callout-teal">
+          <strong>💡 FORMULA</strong><br> Accordo maggiore = radice + 4 semitoni + 3 semitoni.<br> Accordo minore =
+          radice + 3 semitoni + 4 semitoni.<br> Solo questa distinzione crea tutto il colore emotivo della musica.
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="progressioni">
+        <div class="module-header">
+          <span class="module-tag tag-theory">TEORIA</span>
+        </div>
+        <h2 class="section-title">Progressioni armoniche</h2>
+        <p>Una progressione è una sequenza di accordi che si ripete. Questi 3 pattern sono responsabili di migliaia di
+          canzoni:</p>
+        <h3 class="sub-title">I – V – vi – IV (la progressione pop)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">In Do maggiore</span></div>
+          <pre><span class="cmt">// C – G – Am – F</span>
+<span class="cmt">// Funziona in QUALSIASI tonalità, trasportata</span></pre>
+        </div>
+        <h3 class="sub-title">i – VII – VI – VII (minore cinematica)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">In La minore</span></div>
+          <pre><span class="cmt">// Am – G – F – G</span>
+<span class="cmt">// Base di moltissima musica elettronica e cinematic</span></pre>
+        </div>
+        <h3 class="sub-title">I – IV – V (blues classico)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">In Do maggiore</span></div>
+          <pre><span class="cmt">// C – F – G</span>
+<span class="cmt">// Base del blues, rock, e molto jazz</span></pre>
+        </div>
+        <div class="callout callout-amber">
+          <strong>⚡ PUNTO CRITICO</strong><br> I numeri romani (I, IV, V) indicano la posizione nella scala, non la nota
+          specifica. Capire questo ti permette di trasportare qualsiasi progressione in qualsiasi tonalità.
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="ritmo">
+        <div class="module-header">
+          <span class="module-tag tag-theory">TEORIA</span>
+        </div>
+        <h2 class="section-title">Ritmo e metro</h2>
+        <p>Il ritmo è la distribuzione delle note nel tempo. Il metro è come organizziamo il tempo in misure.</p>
+        <ul class="concept-list">
+          <li><strong>BPM</strong> — Beats per minute. 120 BPM = ritmo "normale". Dance music: 128–140. Rap: 70–100.
+          </li>
+          <li><strong>4/4</strong> — Il metro più comune: 4 battiti per misura. Quasi tutto usa 4/4.</li>
+          <li><strong>Downbeat</strong> — Il primo battito della misura. Il più forte, quello su cui "cade" la musica.
+          </li>
+          <li><strong>Sincope</strong> — Accentuare i tempi deboli. Crea groove e tensione.</li>
+          <li><strong>Durata</strong> — Semiminima = 1 beat, Croma = ½ beat, Semicroma = ¼ beat.</li>
+        </ul>
+        <h3 class="sub-title">Pattern ritmico base (4/4)</h3>
+        <div class="pattern-vis">
+          <div class="pat-beat on">BD</div>
+          <div class="pat-beat rest">—</div>
+          <div class="pat-beat on">SD</div>
+          <div class="pat-beat rest">—</div>
+          <div class="pat-beat on">BD</div>
+          <div class="pat-beat rest">—</div>
+          <div class="pat-beat on">SD</div>
+          <div class="pat-beat rest">—</div>
+        </div>
+        <p class="muted" style="font-size:12px">BD = Bass Drum (cassa), SD = Snare Drum (rullante). Base dell'80% della
+          musica moderna.</p>
+      </section>
+      <hr class="divider">
+      <!-- ───── MODULO 2: STRUDEL ───── -->
+      <section id="repl-intro">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Ambiente REPL</h2>
+        <p>Strudel è un editor nel browser: scrivi codice, premi <code class="inline">Ctrl+Enter</code> per suonare,
+          <code class="inline">Ctrl+.</code> per fermare.</p>
+        <ul class="concept-list">
+          <li><strong>Ctrl+Enter</strong> — Avvia / aggiorna la musica senza interrompere il playback</li>
+          <li><strong>Ctrl+.</strong> — Stop totale</li>
+          <li>Il codice viene riletto ad ogni misura — puoi modificare live</li>
+          <li>Tutto è JavaScript, ma non devi sapere JS per usarlo</li>
+        </ul>
+        <a class="repl-link" href="https://strudel.cc/" target="_blank">Apri il REPL ora</a>
+      </section>
+      <hr class="divider">
+      <section id="prime-note">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Prime note</h2>
+        <p>La funzione più semplice per suonare note:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Strudel JS</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="cmt">// Suona una nota</span>
+<span class="fn">note</span>(<span class="str">"c4"</span>)
+
+<span class="cmt">// Sequenza di note (si alternano ogni beat)</span>
+<span class="fn">note</span>(<span class="str">"c4 e4 g4 b4"</span>)
+
+<span class="cmt">// Con un suono specifico</span>
+<span class="fn">note</span>(<span class="str">"c4 e4 g4"</span>).<span class="fn">sound</span>(<span class="str">"piano"</span>)
+
+<span class="cmt">// Cambia velocità</span>
+<span class="fn">note</span>(<span class="str">"c4 e4 g4"</span>).<span class="fn">slow</span>(<span class="num">2</span>)   <span class="cmt">// più lento</span>
+<span class="fn">note</span>(<span class="str">"c4 e4 g4"</span>).<span class="fn">fast</span>(<span class="num">2</span>)   <span class="cmt">// più veloce</span></pre>
+        </div>
+        <div class="callout callout-teal">
+          <strong>💡 NOTAZIONE ALTEZZE</strong><br> Il numero dopo la lettera indica l'ottava: <code
+            class="inline">c4</code> = Do centrale (A4 = 440Hz standard). Più alto il numero = più acuto. Range usabile:
+          c2 (basso) → c6 (acuto).
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="pattern-sintassi">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Sintassi dei pattern</h2>
+        <p>Strudel usa una mini-language per i pattern ritmici. Questa è la parte più potente e unica:</p>
+        <h3 class="sub-title">Sequenza — spazio</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Strudel</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">note</span>(<span class="str">"c4 e4 g4 b4"</span>)  <span class="cmt">// 4 note, una per beat</span></pre>
+        </div>
+        <h3 class="sub-title">Suddivisione — parentesi quadre</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Strudel</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">note</span>(<span class="str">"c4 [e4 g4] b4"</span>)  <span class="cmt">// e4 e g4 stanno in 1 beat</span>
+<span class="fn">note</span>(<span class="str">"c4 [e4 g4 a4] b4"</span>)  <span class="cmt">// 3 note in 1 beat (terzina)</span></pre>
+        </div>
+        <h3 class="sub-title">Alternanza — parentesi angolari</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Strudel</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">note</span>(<span class="str">"c4 &lt;e4 g4&gt; b4"</span>)  <span class="cmt">// e4 al primo giro, g4 al secondo</span>
+<span class="cmt">// Ottimo per variare accordi ogni 2 misure</span></pre>
+        </div>
+        <h3 class="sub-title">Ripetizione — asterisco</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Strudel</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">note</span>(<span class="str">"c4*4"</span>)  <span class="cmt">// c4 ripetuta 4 volte nella misura</span>
+<span class="fn">note</span>(<span class="str">"c4*2 e4 g4"</span>)  <span class="cmt">// c4 x2 + e4 + g4</span></pre>
+        </div>
+        <h3 class="sub-title">Pausa — tilde</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Strudel</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">note</span>(<span class="str">"c4 ~ e4 ~"</span>)  <span class="cmt">// ~ = silenzio/pausa</span></pre>
+        </div>
+        <div class="callout callout-amber">
+          <strong>⚡ IL TRUCCO</strong><br> Combina questi operatori. <code
+            class="inline">"[c4 e4]*2 ~ &lt;g4 b4&gt;"</code> — la potenza di Strudel sta nel nidificare questi pattern
+          in modo frattale.
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="samples">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Campioni e batteria</h2>
+        <p>La funzione <code class="inline">s()</code> suona campioni audio pre-caricati. I kit di batteria sono
+          inclusi:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Batteria base</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="cmt">// Kit "RolandTR808" — il più usato</span>
+<span class="fn">s</span>(<span class="str">"bd ~ sd ~"</span>)          <span class="cmt">// cassa – snare</span>
+<span class="fn">s</span>(<span class="str">"bd*2 ~ sd ~"</span>)        <span class="cmt">// doppia cassa</span>
+<span class="fn">s</span>(<span class="str">"hh*8"</span>)              <span class="cmt">// hi-hat veloce</span>
+<span class="fn">s</span>(<span class="str">"bd ~ sd ~ , hh*8"</span>)  <span class="cmt">// cassa+snare + hh con la virgola</span>
+
+<span class="cmt">// Campioni con varianti (numero)</span>
+<span class="fn">s</span>(<span class="str">"bd:0 bd:1 bd:2"</span>)  <span class="cmt">// diverse versioni dello stesso campione</span></pre>
+        </div>
+        <ul class="concept-list">
+          <li><code class="inline">bd</code> — Bass drum (cassa)</li>
+          <li><code class="inline">sd</code> — Snare drum (rullante)</li>
+          <li><code class="inline">hh</code> — Hi-hat chiuso</li>
+          <li><code class="inline">oh</code> — Hi-hat aperto</li>
+          <li><code class="inline">cp</code> — Clap (battito di mani)</li>
+          <li><code class="inline">rim</code> — Rimshot</li>
+        </ul>
+      </section>
+      <hr class="divider">
+      <section id="stack">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Layer con stack()</h2>
+        <p><code class="inline">stack()</code> suona più pattern contemporaneamente, sovrapposti. È il modo per
+          costruire composizioni complete:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Composizione a layer</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">stack</span>(
+  <span class="cmt">// Layer 1: batteria</span>
+  <span class="fn">s</span>(<span class="str">"bd ~ sd ~"</span>),
+
+  <span class="cmt">// Layer 2: basso</span>
+  <span class="fn">note</span>(<span class="str">"c2 ~ c2 g2"</span>).<span class="fn">s</span>(<span class="str">"sawtooth"</span>).<span class="fn">lpf</span>(<span class="num">400</span>),
+
+  <span class="cmt">// Layer 3: melodia</span>
+  <span class="fn">note</span>(<span class="str">"&lt;c4 e4 g4 b4&gt;"</span>).<span class="fn">slow</span>(<span class="num">2</span>).<span class="fn">s</span>(<span class="str">"piano"</span>)
+)</pre>
+        </div>
+        <div class="callout callout-teal">
+          <strong>💡 ARCHITETTURA</strong><br> Pensa ogni layer come una traccia di una DAW. La batteria va sempre come
+          primo layer — è la fondazione ritmica. Poi aggiungi basso, armonia, melodia nell'ordine.
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="effetti">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Effetti essenziali</h2>
+        <p>Gli effetti si applicano in catena con il punto. Questi sono quelli che usi nel 90% dei casi:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Effetti comuni</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">note</span>(<span class="str">"c4 e4 g4"</span>)
+  .<span class="fn">gain</span>(<span class="num">0.7</span>)       <span class="cmt">// volume: 0.0 → 1.0</span>
+  .<span class="fn">lpf</span>(<span class="num">800</span>)        <span class="cmt">// filtro passa-basso: taglia alte frequenze</span>
+  .<span class="fn">hpf</span>(<span class="num">200</span>)        <span class="cmt">// filtro passa-alto: taglia basse frequenze</span>
+  .<span class="fn">room</span>(<span class="num">0.5</span>)       <span class="cmt">// riverbero: 0 (niente) → 1 (molto)</span>
+  .<span class="fn">delay</span>(<span class="num">0.25</span>)     <span class="cmt">// eco/delay: 0 → 1</span>
+  .<span class="fn">pan</span>(<span class="num">0</span>)          <span class="cmt">// posizione stereo: -1 (sx) → 1 (dx)</span>
+  .<span class="fn">crush</span>(<span class="num">4</span>)        <span class="cmt">// bitcrusher: distorsione digitale lo-fi</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Effetti con pattern</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="cmt">// Gli effetti accettano pattern come i suoni!</span>
+<span class="fn">note</span>(<span class="str">"c4*4"</span>).<span class="fn">lpf</span>(<span class="str">"200 400 800 1600"</span>)  <span class="cmt">// filtro che si apre</span>
+<span class="fn">note</span>(<span class="str">"c4*4"</span>).<span class="fn">gain</span>(<span class="str">"0.2 0.5 0.8 1"</span>)    <span class="cmt">// crescendo</span>
+<span class="fn">note</span>(<span class="str">"c4*4"</span>).<span class="fn">room</span>(<span class="str">"&lt;0 0.5 1&gt;"</span>)         <span class="cmt">// riverbero alternato</span></pre>
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="armonia-strudel">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Accordi in Strudel</h2>
+        <p>Strudel supporta accordi nativamente con la funzione <code class="inline">chord()</code> e il metodo <code
+            class="inline">.voicing()</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Accordi base</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="cmt">// Accordo singolo</span>
+<span class="fn">chord</span>(<span class="str">"C"</span>).<span class="fn">voicing</span>()
+
+<span class="cmt">// Progressione I-V-vi-IV in Do</span>
+<span class="fn">chord</span>(<span class="str">"&lt;C G Am F&gt;"</span>).<span class="fn">voicing</span>().<span class="fn">slow</span>(<span class="num">2</span>)
+
+<span class="cmt">// Accordi settima (suono jazz)</span>
+<span class="fn">chord</span>(<span class="str">"&lt;Cmaj7 G7 Am7 Fmaj7&gt;"</span>).<span class="fn">voicing</span>()
+
+<span class="cmt">// Con un suono di pianoforte</span>
+<span class="fn">chord</span>(<span class="str">"&lt;C G Am F&gt;"</span>).<span class="fn">voicing</span>().<span class="fn">s</span>(<span class="str">"piano"</span>).<span class="fn">room</span>(<span class="num">0.3</span>)</pre>
+        </div>
+        <div class="callout callout-amber">
+          <strong>⚡ COMBINARE TEORIA E STRUDEL</strong><br> Ora sai perché <code class="inline">"C G Am F"</code>
+          funziona: è la progressione I-V-vi-IV che hai imparato nella teoria. Il collegamento è diretto.
+        </div>
+      </section>
+      <hr class="divider">
+      <!-- ───── MODULO 3: PRATICA ───── -->
+      <section id="progetto1">
+        <div class="module-header">
+          <span class="module-tag tag-pratica">PRATICA</span>
+        </div>
+        <h2 class="section-title">Progetto 1: Beat base</h2>
+        <p>Inizia solo con la batteria. Non aggiungere altro finché non sei soddisfatto del groove.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Beat minimalista</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">setcps</span>(<span class="num">0.5</span>)  <span class="cmt">// 120 BPM (setcps * 240 = BPM)</span>
+
+<span class="fn">stack</span>(
+  <span class="fn">s</span>(<span class="str">"bd ~ sd ~"</span>).<span class="fn">gain</span>(<span class="num">0.9</span>),
+  <span class="fn">s</span>(<span class="str">"~ ~ ~ [~ hh]"</span>).<span class="fn">gain</span>(<span class="num">0.5</span>),
+  <span class="fn">s</span>(<span class="str">"hh*8"</span>).<span class="fn">gain</span>(<span class="num">0.3</span>)
+)</pre>
+        </div>
+        <p class="muted">Sperimenta: cambia <code class="inline">bd ~ sd ~</code> con <code
+            class="inline">bd [~ bd] sd ~</code> per aggiungere una ghost note.</p>
+      </section>
+      <hr class="divider">
+      <section id="progetto2">
+        <div class="module-header">
+          <span class="module-tag tag-pratica">PRATICA</span>
+        </div>
+        <h2 class="section-title">Progetto 2: Melodia su accordi</h2>
+        <p>Aggiungi armonia e melodia al beat. Usa la progressione I-V-vi-IV.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Beat + armonia</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">setcps</span>(<span class="num">0.5</span>)
+
+<span class="fn">stack</span>(
+  <span class="cmt">// Batteria</span>
+  <span class="fn">s</span>(<span class="str">"bd ~ sd ~"</span>),
+  <span class="fn">s</span>(<span class="str">"hh*8"</span>).<span class="fn">gain</span>(<span class="num">0.3</span>),
+
+  <span class="cmt">// Basso (segue la radice degli accordi)</span>
+  <span class="fn">note</span>(<span class="str">"&lt;c2 g2 a2 f2&gt;"</span>)
+    .<span class="fn">s</span>(<span class="str">"sawtooth"</span>)
+    .<span class="fn">lpf</span>(<span class="num">300</span>)
+    .<span class="fn">gain</span>(<span class="num">0.7</span>)
+    .<span class="fn">slow</span>(<span class="num">2</span>),
+
+  <span class="cmt">// Accordi (pad)</span>
+  <span class="fn">chord</span>(<span class="str">"&lt;C G Am F&gt;"</span>)
+    .<span class="fn">voicing</span>()
+    .<span class="fn">s</span>(<span class="str">"piano"</span>)
+    .<span class="fn">room</span>(<span class="num">0.4</span>)
+    .<span class="fn">gain</span>(<span class="num">0.5</span>)
+    .<span class="fn">slow</span>(<span class="num">2</span>)
+)</pre>
+        </div>
+      </section>
+      <hr class="divider">
+      <section id="progetto3">
+        <div class="module-header">
+          <span class="module-tag tag-pratica">PRATICA</span>
+        </div>
+        <h2 class="section-title">Progetto 3: Composizione completa</h2>
+        <p>Aggiungi una melodia. La melodia usa note della scala di Do maggiore (C D E F G A B).</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Composizione completa</span><button class="copy-btn"
+              onclick="copyCode(this)">Copia</button></div>
+          <pre><span class="fn">setcps</span>(<span class="num">0.5</span>)
+
+<span class="fn">stack</span>(
+  <span class="cmt">// ─── BATTERIA ───</span>
+  <span class="fn">s</span>(<span class="str">"bd ~ sd ~"</span>).<span class="fn">gain</span>(<span class="num">0.9</span>),
+  <span class="fn">s</span>(<span class="str">"hh*8"</span>).<span class="fn">gain</span>(<span class="num">0.25</span>),
+  <span class="fn">s</span>(<span class="str">"~ ~ ~ cp"</span>).<span class="fn">gain</span>(<span class="num">0.6</span>),
+
+  <span class="cmt">// ─── BASSO ───</span>
+  <span class="fn">note</span>(<span class="str">"&lt;c2 g2 a2 f2&gt;"</span>)
+    .<span class="fn">s</span>(<span class="str">"sawtooth"</span>).<span class="fn">lpf</span>(<span class="num">350</span>)
+    .<span class="fn">gain</span>(<span class="num">0.7</span>).<span class="fn">slow</span>(<span class="num">2</span>),
+
+  <span class="cmt">// ─── ACCORDI ───</span>
+  <span class="fn">chord</span>(<span class="str">"&lt;C G Am F&gt;"</span>).<span class="fn">voicing</span>()
+    .<span class="fn">s</span>(<span class="str">"piano"</span>).<span class="fn">room</span>(<span class="num">0.3</span>)
+    .<span class="fn">gain</span>(<span class="num">0.45</span>).<span class="fn">slow</span>(<span class="num">2</span>),
+
+  <span class="cmt">// ─── MELODIA ───</span>
+  <span class="fn">note</span>(<span class="str">"&lt;[c5 e5] [g5 ~] [a5 g5] [e5 ~]&gt;"</span>)
+    .<span class="fn">s</span>(<span class="str">"piano"</span>).<span class="fn">room</span>(<span class="num">0.5</span>)
+    .<span class="fn">gain</span>(<span class="num">0.6</span>).<span class="fn">delay</span>(<span class="num">0.1</span>)
+    .<span class="fn">slow</span>(<span class="num">2</span>)
+)</pre>
+        </div>
+        <div class="callout callout-coral">
+          <strong>🎯 SFIDA</strong><br> Modifica la melodia usando solo note di Do maggiore: C D E F G A B. Prova a
+          creare tensione finendo su una nota diversa da C, e risoluzione tornando su C.
+        </div>
+      </section>
+      <hr class="divider">
+      <!-- QUICK REFERENCE -->
+      <section id="quick-ref">
+        <div class="module-header">
+          <span class="module-tag tag-strudel">STRUDEL</span>
+        </div>
+        <h2 class="section-title">Quick reference</h2>
+        <h3 class="sub-title">Funzioni principali</h3>
+        <div class="ref-grid">
+          <div class="ref-card"><code>note("c4 e4")</code>
+            <p>Suona note per altezza</p>
+          </div>
+          <div class="ref-card"><code>s("bd sd")</code>
+            <p>Suona campioni</p>
+          </div>
+          <div class="ref-card"><code>chord("Cmaj7")</code>
+            <p>Accordo con nome</p>
+          </div>
+          <div class="ref-card"><code>stack(a, b, c)</code>
+            <p>Sovrapponi pattern</p>
+          </div>
+          <div class="ref-card"><code>.slow(2)</code>
+            <p>Rallenta di 2x</p>
+          </div>
+          <div class="ref-card"><code>.fast(2)</code>
+            <p>Velocizza di 2x</p>
+          </div>
+          <div class="ref-card"><code>.gain(0.5)</code>
+            <p>Volume 0.0–1.0</p>
+          </div>
+          <div class="ref-card"><code>.room(0.3)</code>
+            <p>Riverbero</p>
+          </div>
+          <div class="ref-card"><code>.lpf(800)</code>
+            <p>Filtro basse freq</p>
+          </div>
+          <div class="ref-card"><code>.delay(0.2)</code>
+            <p>Echo</p>
+          </div>
+          <div class="ref-card"><code>.pan(-1)</code>
+            <p>Posizione stereo</p>
+          </div>
+          <div class="ref-card"><code>.voicing()</code>
+            <p>Voicing automatico</p>
+          </div>
+        </div>
+        <h3 class="sub-title">Sintassi pattern</h3>
+        <div class="ref-grid">
+          <div class="ref-card"><code>"a b c"</code>
+            <p>Sequenza: 1 elemento per beat</p>
+          </div>
+          <div class="ref-card"><code>"[a b]"</code>
+            <p>Gruppo: a e b in 1 beat</p>
+          </div>
+          <div class="ref-card"><code>"&lt;a b&gt;"</code>
+            <p>Alt: a al giro 1, b al giro 2</p>
+          </div>
+          <div class="ref-card"><code>"a*3"</code>
+            <p>Ripeti a per 3 volte</p>
+          </div>
+          <div class="ref-card"><code>"~"</code>
+            <p>Pausa/silenzio</p>
+          </div>
+          <div class="ref-card"><code>","</code>
+            <p>Parallelo (nella stessa stringa)</p>
+          </div>
+        </div>
+        <h3 class="sub-title">Accordi comuni</h3>
+        <div class="ref-grid">
+          <div class="ref-card"><code>C, Dm, Em</code>
+            <p>Triadi maggiore/minore</p>
+          </div>
+          <div class="ref-card"><code>Cmaj7, Am7</code>
+            <p>Settima maggiore/minore</p>
+          </div>
+          <div class="ref-card"><code>G7</code>
+            <p>Settima dominante</p>
+          </div>
+          <div class="ref-card"><code>Dm9, Fmaj9</code>
+            <p>Nona (jazz/soul)</p>
+          </div>
+        </div>
+      </section>
+      <hr class="divider">
+      <!-- RISORSE -->
+      <section id="risorse">
+        <div class="module-header">
+          <span class="module-tag tag-pratica">RISORSE</span>
+        </div>
+        <h2 class="section-title">Risorse</h2>
+        <ul class="concept-list">
+          <li><strong><a href="https://strudel.cc/" target="_blank"
+                style="color:var(--amber);text-decoration:none">strudel.cc</a></strong> — Il REPL ufficiale. Comincia
+            qui.</li>
+          <li><strong><a href="https://strudel.cc/workshop/getting-started/" target="_blank"
+                style="color:var(--amber);text-decoration:none">Workshop Strudel</a></strong> — Tutorial interattivi
+            ufficiali in inglese.</li>
+          <li><strong><a href="https://strudel.cc/learn/samples/" target="_blank"
+                style="color:var(--amber);text-decoration:none">Lista campioni</a></strong> — Tutti i campioni
+            disponibili per default.</li>
+          <li><strong><a href="https://discord.com/invite/HGEdXmRkzT" target="_blank"
+                style="color:var(--amber);text-decoration:none">Discord Strudel</a></strong> — Community attiva, ottima
+            per condividere pattern.</li>
+          <li><strong><a href="https://learningmusic.ableton.com/" target="_blank"
+                style="color:var(--amber);text-decoration:none">Learning Music (Ableton)</a></strong> — Teoria musicale
+            interattiva, gratuita, eccellente.</li>
+        </ul>
+        <footer> Guida 80/20 · Musica & Strudel · <a href="https://strudel.cc/workshop/getting-started/"
+            target="_blank">Strudel Docs</a>
+        </footer>
+      </section>
+    </main>
+  </div>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const menuBtn = document.getElementById('menuBtn');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+
+    // Active sidebar link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const sideLinks = document.querySelectorAll('.sidebar a');
+
+    function setActive() {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 80) current = sec.id;
+      });
+      sideLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+
+    // Close sidebar on mobile nav
+    sideLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('open');
+        }
+      });
+    });
+
+    // Copy code
+    function copyCode(btn) {
+      const pre = btn.closest('.code-block').querySelector('pre');
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copiato!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copia';
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+
+</html>
